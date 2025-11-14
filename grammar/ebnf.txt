@@ -1,0 +1,26 @@
+Program     ::= StmtList ;
+StmtList    ::= Stmt ( ";" Stmt )* ;   // no parser, ';' é opcional dentro de blocos
+Stmt        ::= LetDecl | Assign | PrintStmt | IfStmt | WhileStmt | Exp ;
+LetDecl     ::= "let" ID "=" Exp ;
+Assign      ::= ID "=" Exp ;
+PrintStmt   ::= "print" Exp ;
+IfStmt      ::= "if" Exp Block [ "else" Block ] ;
+WhileStmt   ::= "while" Exp Block ;
+Block       ::= "{" StmtList "}" ;
+
+Exp         ::= Equality ;
+Equality    ::= Rel ( ( "==" | "!=" ) Rel )* ;
+Rel         ::= Add ( ( "<" | "<=" | ">" | ">=" ) Add )* ;
+Add         ::= Mul ( ( "+" | "-" ) Mul )* ;
+Mul         ::= Concat ( ( "*" | "/" ) Concat )* ;
+Concat      ::= Power ( "&" Power )* ;
+Power       ::= Unary ( "^" Power )? ;
+Unary       ::= ( "+" | "-" )* Atom ;
+Atom        ::= INT | FLOAT | STRING | TRUE | FALSE | ID | "(" Exp ")" ;
+
+ID          ::= [A-Za-z_][A-Za-z0-9_]* ;
+INT         ::= [0-9]+ ;
+FLOAT       ::= [0-9]+"."[0-9]+ ;
+STRING      ::= " [^"\n]* " ;
+TRUE        ::= "true" ;
+FALSE       ::= "false" ;

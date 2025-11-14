@@ -1,0 +1,21 @@
+S           -> StmtList
+StmtList    -> StmtList SEMI Stmt | Stmt
+Stmt        -> LetDecl | Assign | PrintStmt | IfStmt | WhileStmt | Exp
+LetDecl     -> LET ID EQ Exp
+Assign      -> ID EQ Exp
+PrintStmt   -> PRINT Exp
+IfStmt      -> IF Exp Block ElseOpt
+ElseOpt     -> ELSE Block | ε
+WhileStmt   -> WHILE Exp Block
+Block       -> LBRACE StmtList RBRACE
+
+Exp         -> Equality
+Equality    -> Equality EQEQ Rel | Equality NEQ Rel | Rel
+Rel         -> Rel LT Add | Rel LTE Add | Rel GT Add | Rel GTE Add | Add
+Add         -> Add PLUS Mul | Add MINUS Mul | Mul
+Mul         -> Mul MUL Concat | Mul DIV Concat | Concat
+Concat      -> Concat AMP Power | Power
+Power       -> Unary POW Power | Unary
+Unary       -> PlusMinus Atom
+PlusMinus   -> PLUS PlusMinus | MINUS PlusMinus | ε
+Atom        -> INT | FLOAT | STRING | TRUE | FALSE | ID | LPAR Exp RPAR

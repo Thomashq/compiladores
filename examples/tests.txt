@@ -1,0 +1,50 @@
+# DECLARAÇÕES BÁSICAS
+let a = 1 + 2 * 3
+let b = (10 - 4) / 2
+let nome = "Thom"
+let sobrenome = " Rezende"
+let completo = nome + sobrenome
+
+# CONCATENAÇÃO EXPLÍCITA (&) E IMPLÍCITA (+)
+"A=" & 10
+"A=" + 10
+nome & " (" & a & ")"
+nome + " (" + a + ")"
+
+# EXPONENCIAÇÃO
+2 ^ 3
+2 ^ 3 ^ 2
+
+# BOOLEANOS E RELACIONAIS
+true
+false
+10 > 3
+a == 7
+a != 8
+(1 + 2) * 3 >= 9
+
+# PRINT
+print "Oi, " + nome + "!"
+print completo
+
+# IF/ELSE
+if a > 5 {
+  print "maior que 5"
+} else {
+  print "menor ou igual a 5"
+}
+
+# WHILE
+let i = 0
+while i < 3 {
+  print i
+  i = i + 1
+}
+
+# ATRIBUIÇÕES E ERROS ESPERADOS
+b = b * 3
+b
+let = 3
+a =
+(1 + 2
+zzz
